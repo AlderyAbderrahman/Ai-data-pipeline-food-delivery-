@@ -73,3 +73,12 @@ Snowflake's object hierarchy, S3 loading, basic warehouse management, and access
 
 
 set-up.sql : This SQL script prepares the Snowflake environment; it doesn't load data yet. First, it creates ZOMATO_WH, a small virtual warehouse that provides compute and automatically suspends after 60 seconds of inactivity to save credits. Then it creates the ZOMATO database and several schemas that organize the project according to its data lifecycle: BRONZE for Iceberg/near-raw data, RAW for the fallback CSV-loading path, STAGING for dbt cleaning, MARTS for Gold/business data, SNAPSHOTS for historical SCD2 data, and AI for AI-enriched datasets. Finally, it creates DBT_ROLE and gives it permissions on the warehouse, database, schemas, and future tables/views. The purpose is security: dbt and Airflow should eventually work through a controlled role rather than using the powerful ACCOUNTADMIN role. The next major concept after this setup is how S3 connects to Snowflake through a storage integration and external stage, which is what will actually allow your CSV files to move from your S3 data lake into Snowflake.
+03-stage-and-formats-------------------------------------------
+Why FIELD_OPTIONALLY_ENCLOSED_BY = '"'?
+This one is important for your reviews.
+
+You can have a review like:
+"The food was good, but the delivery was late"
+
+There is a comma inside the text:
+"The food was good, but the delivery was late"
