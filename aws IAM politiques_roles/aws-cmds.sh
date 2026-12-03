@@ -27,3 +27,8 @@ EOF
 aws iam create-user --user-name snowflake-practice
 aws iam put-user-policy --user-name snowflake-practice --policy-name s3-read --policy-document file://policy.json
 aws iam create-access-key --user-name snowflake-practice
+
+#when u finish the project : 
+aws iam delete-access-key --user-name snowflake-practice --access-key-id YOUR_ACCESS_KEY_ID
+aws iam delete-user-policy --user-name snowflake-practice --policy-name s3-read
+aws iam delete-user --user-name snowflake-practice
