@@ -83,4 +83,9 @@ You can have a review like:
 There is a comma inside the text:
 "The food was good, but the delivery was late"
 
-thales 
+Snowflake ON_ERROR – When to use each option
+- CONTINUE: Skips problematic rows and continues loading valid rows. Use when you prefer partial ingestion over stopping the entire load, provided rejected rows are monitored and handled later.
+
+- ABORT_STATEMENT: Stops the loading operation when an error occurs. Use when data completeness and accuracy are critical, and you don't want to accept a potentially incomplete load.
+
+Remember: CONTINUE = tolerate errors and keep loading. ABORT_STATEMENT = stop on error and investigate.
