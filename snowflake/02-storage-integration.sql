@@ -3,7 +3,7 @@
 -- This is the real-world way to connect (no keys stored in Snowflake).
 --
 -- ORDER OF OPERATIONS (see RUNBOOK.md for the AWS clicks):
---   A. In AWS IAM, create role `snowflake-zomato-role` with a PLACEHOLDER
+--   A. In AWS IAM, create role `snowflake-app-role` with a PLACEHOLDER
 --      trust policy (trust your own account for now).
 --   B. Run CREATE STORAGE INTEGRATION below with that role's ARN.
 --   C. DESC INTEGRATION -> copy STORAGE_AWS_IAM_USER_ARN + EXTERNAL_ID.
