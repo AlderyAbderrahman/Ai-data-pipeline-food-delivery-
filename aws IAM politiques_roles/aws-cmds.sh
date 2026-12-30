@@ -32,3 +32,6 @@ aws iam create-access-key --user-name snowflake-practice
 aws iam delete-access-key --user-name snowflake-practice --access-key-id YOUR_ACCESS_KEY_ID
 aws iam delete-user-policy --user-name snowflake-practice --policy-name s3-read
 aws iam delete-user --user-name snowflake-practice
+
+#show the account id 
+aws sts get-caller-identity --query "Account" --output text
